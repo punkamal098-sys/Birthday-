@@ -7,126 +7,117 @@
 <title>Happy Birthday Hira ❤️</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+  font-family:Georgia,serif;
+  color:white;
+  text-align:center;
+  background:linear-gradient(135deg,#12000a,#650d3b,#200012);
+  overflow-x:hidden;
 }
 
-body {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 18px;
-  font-family: Georgia, serif;
-  color: white;
-  text-align: center;
-  background: linear-gradient(135deg, #12000a, #650d3b, #200012);
-  overflow-x: hidden;
+.card{
+  width:100%;
+  max-width:460px;
+  padding:28px 22px;
+  border:1px solid #ff9dc7;
+  border-radius:25px;
+  background:#ffffff0d;
+  box-shadow:0 0 35px #ff3d8b40;
+  animation:appear 1s ease;
+  position:relative;
+  z-index:2;
 }
 
-.card {
-  width: 100%;
-  max-width: 460px;
-  padding: 28px 22px;
-  border: 1px solid #ff9dc7;
-  border-radius: 25px;
-  background: #ffffff0d;
-  box-shadow: 0 0 35px #ff3d8b40;
-  animation: appear 1s ease;
-  position: relative;
-  z-index: 2;
+.heart{
+  font-size:45px;
+  margin-bottom:12px;
+  animation:heartbeat 1.2s infinite;
 }
 
-.heart {
-  font-size: 45px;
-  margin-bottom: 12px;
-  animation: heartbeat 1.2s infinite;
+h1{
+  color:#ffb5d4;
+  font-size:28px;
+  margin-bottom:22px;
 }
 
-h1 {
-  color: #ffb5d4;
-  font-size: 28px;
-  margin-bottom: 22px;
+.message{
+  font-size:15.5px;
+  line-height:1.9;
+  color:#fff0f6;
+  text-align:left;
 }
 
-.message {
-  font-size: 15.5px;
-  line-height: 1.9;
-  color: #fff0f6;
-  text-align: left;
+.message p{margin-bottom:17px}
+
+.highlight{color:#ffd0e3;font-weight:bold}
+
+.done-message{
+  margin-top:22px;
+  padding:16px;
+  border:1px solid #ff8fba80;
+  border-radius:16px;
+  background:#ff4f9115;
+  color:#ffe1ed;
+  font-size:15px;
+  line-height:1.8;
 }
 
-.message p {
-  margin-bottom: 17px;
+.next-btn{
+  display:block;
+  width:100%;
+  margin-top:24px;
+  padding:16px;
+  border-radius:30px;
+  background:linear-gradient(90deg,#ff287b,#ff78ad);
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  text-decoration:none;
+  box-shadow:0 6px 22px #ff3e8350;
+  animation:pulse 1.5s infinite;
 }
 
-.highlight {
-  color: #ffd0e3;
-  font-weight: bold;
+.footer{
+  margin-top:18px;
+  color:#ffc8dd;
+  font-size:13px;
 }
 
-.done-message {
-  margin-top: 22px;
-  padding: 16px;
-  border: 1px solid #ff8fba80;
-  border-radius: 16px;
-  background: #ff4f9115;
-  color: #ffe1ed;
-  font-size: 15px;
-  line-height: 1.8;
+.floating-heart{
+  position:fixed;
+  bottom:-30px;
+  font-size:20px;
+  pointer-events:none;
+  animation:floatUp 7s linear forwards;
+  z-index:1;
 }
 
-.next-btn {
-  display: block;
-  width: 100%;
-  margin-top: 24px;
-  padding: 16px;
-  border-radius: 30px;
-  background: linear-gradient(90deg, #ff287b, #ff78ad);
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  text-decoration: none;
-  box-shadow: 0 6px 22px #ff3e8350;
-  animation: pulse 1.5s infinite;
+@keyframes appear{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
-.footer {
-  margin-top: 18px;
-  color: #ffc8dd;
-  font-size: 13px;
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.16)}
 }
 
-.floating-heart {
-  position: fixed;
-  bottom: -30px;
-  font-size: 20px;
-  pointer-events: none;
-  animation: floatUp 7s linear forwards;
-  z-index: 1;
+@keyframes pulse{
+  0%,100%{box-shadow:0 6px 22px #ff3e8350}
+  50%{box-shadow:0 6px 30px #ff3e83a0}
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.16); }
-}
-
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 6px 22px #ff3e8350; }
-  50% { box-shadow: 0 6px 30px #ff3e83a0; }
-}
-
-@keyframes floatUp {
-  from { transform: translateY(0) rotate(0deg); opacity: 0; }
-  10% { opacity: 1; }
-  to { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+@keyframes floatUp{
+  from{transform:translateY(0) rotate(0);opacity:0}
+  10%{opacity:1}
+  to{transform:translateY(-110vh) rotate(35deg);opacity:0}
 }
 </style>
 </head>
@@ -134,13 +125,11 @@ h1 {
 <body>
 
 <main class="card">
-
   <div class="heart">❤️</div>
 
   <h1>Happy Birthday, Hira! 🎂💋</h1>
 
   <div class="message">
-
     <p>
       ए हिरा 😘❤️ Happy Birthday, मेरी प्यारी पागल! 🎂💋
       आज तँलाई birthday wish मात्र गरेर पुग्छ र? 😏
@@ -168,7 +157,6 @@ h1 {
       <span class="highlight">सायद तेरो wish मा म पनि परूँ!</span>
       😚🎂💋
     </p>
-
   </div>
 
   <div class="done-message">
@@ -177,33 +165,27 @@ h1 {
     यो त सुरुवात मात्रै हो, अझै surprise बाँकी छ! 😘🎁
   </div>
 
-  <a class="next-btn" href="photo.html">
-    NEXT, CUTIE 😘💌
-  </a>
+  <a class="next-btn" href="photo.html">NEXT, CUTIE 😘💌</a>
 
-  <p class="footer">
-    Made with love, just for you 💖
-  </p>
-
+  <p class="footer">Made with love, just for you 💖</p>
 </main>
 
 <script>
-const hearts = ["❤️", "💗", "💕", "💖", "💋", "😘"];
+const hearts=["❤️","💗","💕","💖","💋","😘"];
 
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "floating-heart";
-  heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = (5 + Math.random() * 4) + "s";
-  heart.style.fontSize = (15 + Math.random() * 18) + "px";
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="floating-heart";
+  heart.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(5+Math.random()*4)+"s";
+  heart.style.fontSize=(15+Math.random()*18)+"px";
 
   document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 9000);
+  setTimeout(()=>heart.remove(),9000);
 }
 
-setInterval(createHeart, 450);
+setInterval(createHeart,450);
 </script>
 
 </body>
