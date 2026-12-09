@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Last Surprise, Hira ❤️💍</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+  font-family: Georgia, serif;
+  color: white;
+  background: radial-gradient(circle at top, #65133d, #210011 55%, #050005);
+}
+
+#hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  bottom: -50px;
+  animation: floatUp linear forwards;
+  opacity: 0;
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 460px;
+  padding: 30px 23px;
+  text-align: center;
+  border: 1px solid #ff9fc8;
+  border-radius: 27px;
+  background: #ffffff0d;
+  box-shadow: 0 0 45px #ff2e8640;
+  animation: appear 1s ease;
+}
+
+.gift {
+  font-size: 65px;
+  margin-bottom: 14px;
+  animation: giftBounce 1.8s infinite;
+}
+
+h1 {
+  font-size: 29px;
+  line-height: 1.5;
+  color: #ffb5d4;
+  margin-bottom: 22px;
+  text-shadow: 0 0 15px #ff3988;
+}
+
+.message {
+  text-align: left;
+  color: #fff0f6;
+  font-size: 15.5px;
+  line-height: 1.95;
+}
+
+.message p {
+  margin-bottom: 18px;
+}
+
+.highlight {
+  color: #ffd27d;
+  font-weight: bold;
+}
+
+.love-box {
+  margin-top: 23px;
+  padding: 19px 13px;
+  border: 1px solid #ff9fc8;
+  border-radius: 18px;
+  background: #ff4f9118;
+  color: #ffd6e7;
+  font-size: 17px;
+  line-height: 1.9;
+  animation: glow 2s infinite alternate;
+}
+
+.signature {
+  margin-top: 22px;
+  color: #ffc0db;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.replay-btn {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  padding: 15px;
+  border: none;
+  border-radius: 30px;
+  color: white;
+  background: linear-gradient(90deg, #ff287b, #ff78ad);
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 22px #ff3e8350;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes giftBounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-9px) rotate(5deg); }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-115vh) rotate(35deg); opacity: 0; }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px #ff398820; }
+  to { box-shadow: 0 0 25px #ff398850; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<main class="card">
+
+  <div class="gift">🎁💗</div>
+
+  <h1>One Last Surprise,<br>My Hira! ❤️🥹</h1>
+
+  <div class="message">
+
+    <p>
+      ए हिरा ❤️🥹 तँलाई म यो birthday मा महँगो gift
+      दिन सक्दिनँ, तर एउटा कुरा छ नि…
+      <span class="highlight">म आफैँ तेरो gift भइदिए हुन् र!</span>
+      😘💗
+      तँलाई हँसाउने, तँसँग झगडा गर्ने, फेरि आफैँ फकाउने
+      अनि तँलाई जिस्क्याएर लजाउन लगाउने मान्छे म नै
+      भइदिएको हुन्थ्यो। 🙈💋
+    </p>
+
+    <p>
+      ए पागल, जिन्दगीभरि मलाई नै सहन सक्छेस् त? 😂❤️
+      किनकि तँलाई जिस्क्याउने मेरो बानी त बिहेपछि पनि
+      जानेवाला छैन है! 😏💍
+    </p>
+
+    <p>
+      Happy Birthday, my love! 🎂❤️ तँलाई gift दिनुभन्दा
+      पनि तँसँगै आफ्नो future बनाउने सपना छ मेरो। 💕
+    </p>
+
+  </div>
+
+  <div class="love-box">
+    ❤️ I may not have the biggest gift,<br>
+    but I have so much love for you! 💋<br><br>
+    Forever special to me, baby. 🌹
+  </div>
+
+  <p class="signature">
+    my love only for you , only for you 💖<br>
+    Happy Birthday, My Favourite Person! 🎂😘
+  </p>
+
+  <button class="replay-btn" onclick="replaySurprise()">
+    REPLAY SURPRISE ❤️
+  </button>
+
+</main>
+
+<script>
+const heartContainer = document.getElementById("hearts");
+const heartSymbols = ["❤️", "💗", "💕", "💖", "💋", "😘", "🌹"];
+
+function createHeart() {
+  const heart = document.createElement("span");
+  heart.className = "heart";
+  heart.textContent =
+    heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (17 + Math.random() * 22) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  heartContainer.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 350);
+
+function replaySurprise() {
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

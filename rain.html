@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Rain for Hira ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+#rainArea {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rain-text {
+  position: absolute;
+  top: -100px;
+  white-space: nowrap;
+  font-size: clamp(14px, 3.5vw, 23px);
+  font-weight: bold;
+  color: #ff75b7;
+  text-shadow: 0 0 10px #ff168b, 0 0 22px #ff168b;
+  animation: fall linear forwards;
+}
+
+.rain-text:nth-child(3n) {
+  color: #fff;
+  text-shadow: 0 0 12px #ff4d9d;
+}
+
+.rain-text:nth-child(3n + 1) {
+  color: #ffcfdf;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(-8deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(115vh) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+#finalScreen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  background: radial-gradient(ellipse, #310018 0%, #100008 48%, #000 78%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease;
+}
+
+#finalScreen.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.big-heart {
+  font-size: 65px;
+  animation: heartbeat 1s infinite;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(30px, 8vw, 48px);
+  line-height: 1.4;
+  color: #ff8fc5;
+  text-shadow: 0 0 20px #ff168b;
+  animation: glow 2s infinite alternate;
+}
+
+.subtitle {
+  margin-top: 20px;
+  font-size: 19px;
+  line-height: 1.8;
+  color: #ffe0ed;
+}
+
+.final-btn {
+  margin-top: 35px;
+  padding: 17px 28px;
+  border: none;
+  border-radius: 35px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #ff2384, #ff78b5);
+  box-shadow: 0 0 25px #ff238480;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff168b; }
+  to { text-shadow: 0 0 30px #ff168b, 0 0 45px #ff78b5; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="rainArea"></div>
+
+<section id="finalScreen">
+  <div class="big-heart">❤️💋</div>
+
+  <h1>I LOVE YOU,<br>HIRA ❤️</h1>
+
+  <p class="subtitle">
+    Happy Birthday, My Love! 🎂💗<br>
+    तँ मेरो लागि एकदमै special छेस्। 🥹😘<br>
+    अझै एउटा अन्तिम surprise बाँकी छ! 🎁
+  </p>
+
+  <button class="final-btn" onclick="openSurprise()">
+    FINAL SURPRISE 🎁❤️
+  </button>
+</section>
+
+<script>
+const rainArea = document.getElementById("rainArea");
+const finalScreen = document.getElementById("finalScreen");
+
+const messages = [
+  "I LOVE YOU ❤️",
+  "HAPPY BIRTHDAY BABY 🎂",
+  "LOVE YOU SO MUCH 💋",
+  "MY HIRA 💗",
+  "YOU ARE MY LOVE ❤️",
+  "KISS KISS 😘",
+  "MY BABY 🥹💕",
+  "FOREVER YOURS 💖",
+  "HAPPY BIRTHDAY MY LOVE 🎉",
+  "I LOVE YOU BABY 💋",
+  "YOU ARE SPECIAL 💞",
+  "MY CUTIE 😘❤️",
+  "LOVE YOU FOREVER 💍",
+  "MUCH LOVE, HIRA 🌹"
+];
+
+let rainInterval;
+let stopped = false;
+
+function createRainText() {
+  if (stopped) return;
+
+  const item = document.createElement("div");
+  item.className = "rain-text";
+  item.textContent = messages[
+    Math.floor(Math.random() * messages.length)
+  ];
+
+  item.style.left = Math.random() * 85 + "vw";
+  item.style.animationDuration = (2.2 + Math.random() * 2.2) + "s";
+  item.style.fontSize = (14 + Math.random() * 10) + "px";
+
+  rainArea.appendChild(item);
+
+  setTimeout(() => item.remove(), 5000);
+}
+
+rainInterval = setInterval(createRainText, 65);
+
+for (let i = 0; i < 35; i++) {
+  setTimeout(createRainText, i * 45);
+}
+
+setTimeout(() => {
+  stopped = true;
+  clearInterval(rainInterval);
+  rainArea.innerHTML = "";
+  finalScreen.classList.add("show");
+}, 15000);
+
+function openSurprise() {
+  window.location.href = "surprise.html";
+}
+</script>
+
+</body>
+</html>

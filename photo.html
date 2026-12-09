@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hira's Special Photos ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Georgia, serif;
+  color: white;
+  text-align: center;
+  background: linear-gradient(145deg, #10000b, #570c34, #1a0011);
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  padding: 24px 20px;
+  border: 1px solid #ff9fc7;
+  border-radius: 25px;
+  background: #ffffff0d;
+  box-shadow: 0 0 35px #ff3d8b40;
+  animation: appear 0.7s ease;
+}
+
+h1 {
+  color: #ffb5d4;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #ffd9e8;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.photo-frame {
+  width: 100%;
+  height: 350px;
+  border: 2px solid #ff8fba;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #260719;
+  box-shadow: 0 0 25px #ff4f9140;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.message-box {
+  margin-top: 20px;
+  padding: 18px 13px;
+  border-radius: 16px;
+  background: #ff4f9118;
+  border: 1px solid #ff8fba70;
+  color: #fff0f6;
+  font-size: 17px;
+  line-height: 1.8;
+  animation: appear 0.5s ease;
+}
+
+.counter {
+  color: #ffc8dd;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.next-btn {
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #ff287b, #ff78ad);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 22px #ff3e8350;
+}
+
+.next-btn:active {
+  transform: scale(0.97);
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+  <h1>My Hira ❤️📸</h1>
+  <p class="subtitle">Three little messages, just for you 😘</p>
+
+  <div class="photo-frame">
+    <img id="photo" src="image1.jpg" alt="Our special photo">
+  </div>
+
+  <div class="message-box" id="message">
+    तेरो गाला त टोकन मन लाइरक छ? 🙈💋
+  </div>
+
+  <p class="counter" id="counter">Photo 1 of 3 💗</p>
+
+  <button class="next-btn" id="nextBtn" onclick="nextPhoto()">
+    NEXT PHOTO 😘❤️
+  </button>
+
+</main>
+
+<script>
+const slides = [
+  {
+    image: "image1.jpg",
+    message: "किन राम्ररी vaki ँ? 🙈💋"
+  },
+  {
+    image: "image2.jpg",
+    message: "तँ अगाडि भए मेरो हालत के हुन्थ्यो होला? ❤️‍🔥😘"
+  },
+  {
+    image: "image3.jpg",
+    message: "Birthday kiss चाहिन्छ कि double kiss, हिरा? 😘💋"
+  }
+];
+
+let current = 0;
+
+function nextPhoto() {
+  if (current < slides.length - 1) {
+    current++;
+
+    const photo = document.getElementById("photo");
+    const message = document.getElementById("message");
+
+    photo.src = slides[current].image;
+    message.textContent = slides[current].message;
+
+    document.getElementById("counter").textContent =
+      `Photo ${current + 1} of ${slides.length} 💗`;
+
+    if (current === slides.length - 1) {
+      document.getElementById("nextBtn").textContent =
+        "NEXT SURPRISE 🎁❤️";
+    }
+  } else {
+    window.location.href = "rain.html";
+  }
+}
+</script>
+
+</body>
+</html>
